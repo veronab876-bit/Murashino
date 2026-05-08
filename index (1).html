@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МурашиноФерм — Мурашині ферми в Україні</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --soil: #0d0800;
+  --deep: #1a0f02;
+  --tunnel: #2a1a06;
+  --amber: #c97a1a;
+  --amber-bright: #e8961f;
+  --amber-glow: #f5b84a;
+  --sand: #d4aa6a;
+  --cream: #f2e4c4;
+  --muted: #9a8060;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--soil); color: var(--cream); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 18px 60px; display: flex; justify-content: space-between; align-items: center;
+  background: rgba(13,8,0,0.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(201,122,26,0.1);
+}
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--amber-glow); text-decoration: none; }
+.logo span { color: var(--cream); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s; }
+.nav-links a:hover { color: var(--amber-glow); }
+.cart-btn {
+  background: var(--amber); color: var(--soil); border: none;
+  padding: 10px 22px; font-family: 'DM Sans', sans-serif; font-size: 12px;
+  font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; transition: background 0.2s; display: flex; align-items: center; gap: 8px;
+}
+.cart-btn:hover { background: var(--amber-glow); }
+.cart-badge {
+  background: var(--cream); color: var(--soil);
+  width: 18px; height: 18px; border-radius: 50%;
+  font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+
+/* MARQUEE */
+.marquee-bar { background: var(--amber); padding: 10px 0; overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; animation: marquee 22s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-item { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--soil); font-weight: 500; padding: 0 32px; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 65% 50%, rgba(201,122,26,0.1) 0%, transparent 60%),
+              linear-gradient(160deg, #0d0800 0%, #1c0e03 50%, #0d0800 100%);
+}
+.tunnels { position: absolute; right: 0; top: 0; bottom: 0; width: 52%; }
+.tunnels svg { width: 100%; height: 100%; }
+.hero-content { position: relative; z-index: 2; padding: 140px 60px 80px; max-width: 560px; }
+.hero-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+.hero-label::before { content: ''; width: 28px; height: 1px; background: var(--amber); }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 6vw, 86px); font-weight: 300; line-height: 0.95; color: var(--cream); margin-bottom: 30px; }
+.hero-title em { font-style: italic; color: var(--amber-glow); }
+.hero-desc { font-size: 15px; line-height: 1.7; color: var(--muted); max-width: 400px; margin-bottom: 44px; }
+.hero-btns { display: flex; gap: 14px; }
+.btn-primary { background: var(--amber); color: var(--soil); border: none; padding: 15px 34px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: all 0.3s; display: inline-block; }
+.btn-primary:hover { background: var(--amber-glow); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--sand); border: 1px solid rgba(212,170,106,0.3); padding: 15px 34px; font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: all 0.3s; display: inline-block; }
+.btn-ghost:hover { border-color: var(--amber); color: var(--amber-glow); }
+.hero-stats { position: absolute; bottom: 50px; right: 60px; display: flex; gap: 40px; z-index: 2; }
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; color: var(--amber-glow); line-height: 1; }
+.stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; text-align: right; }
+
+/* SECTIONS */
+section { padding: 90px 60px; }
+.sec-eye { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.sec-eye::before { content: ''; width: 22px; height: 1px; background: var(--amber); }
+.sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4vw, 56px); font-weight: 300; color: var(--cream); margin-bottom: 48px; }
+.sec-title em { font-style: italic; color: var(--amber-glow); }
+
+/* PRODUCTS */
+.products { background: var(--deep); }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px; }
+
+.pcard { background: var(--tunnel); overflow: hidden; transition: transform 0.35s; }
+.pcard:hover { transform: translateY(-4px); }
+.pcard-img { height: 160px; background: #0d0800; display: flex; align-items: center; justify-content: center; position: relative; }
+.pcard-badge { position: absolute; top: 12px; left: 12px; background: var(--amber); color: var(--soil); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; }
+.pcard-emoji { font-size: 56px; }
+.pcard-body { padding: 24px; }
+.pcard-sub { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--amber); margin-bottom: 4px; }
+.pcard-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--cream); margin-bottom: 8px; }
+.pcard-desc { font-size: 13px; line-height: 1.65; color: var(--muted); margin-bottom: 14px; }
+.pcard-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.pcard-tag { font-size: 11px; color: var(--sand); background: rgba(212,170,106,0.08); border: 1px solid rgba(212,170,106,0.18); padding: 3px 9px; }
+.pcard-foot { display: flex; align-items: center; justify-content: space-between; }
+.pcard-price { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: var(--amber-glow); }
+.pcard-price em { font-size: 15px; color: var(--muted); font-style: normal; margin-left: 3px; }
+.add-btn { background: transparent; border: 1px solid var(--amber); color: var(--amber); padding: 9px 18px; font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.25s; }
+.add-btn:hover, .add-btn.added { background: var(--amber); color: var(--soil); }
+
+/* WHY */
+.why { background: var(--soil); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.features { display: flex; flex-direction: column; gap: 16px; }
+.feat { display: flex; gap: 20px; align-items: flex-start; padding: 24px; background: var(--tunnel); border-left: 2px solid transparent; transition: border-color 0.3s; }
+.feat:hover { border-left-color: var(--amber); }
+.feat-icon { width: 44px; height: 44px; background: rgba(201,122,26,0.1); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.feat h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--cream); margin-bottom: 5px; }
+.feat p { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+/* SPECIES */
+.species { background: var(--deep); }
+.species-row { display: flex; gap: 2px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+.species-row::-webkit-scrollbar { display: none; }
+.scard { min-width: 210px; background: var(--tunnel); padding: 28px 22px; border-bottom: 2px solid transparent; transition: border-color 0.3s; flex-shrink: 0; }
+.scard:hover { border-bottom-color: var(--amber); }
+.scard-icon { font-size: 34px; margin-bottom: 14px; }
+.scard-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--cream); font-weight: 600; margin-bottom: 4px; }
+.scard-latin { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: var(--amber); margin-bottom: 10px; }
+.scard-desc { font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+/* REVIEWS */
+.reviews { background: var(--soil); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.rcard { background: var(--tunnel); padding: 32px; }
+.rcard-stars { color: var(--amber); font-size: 14px; letter-spacing: 2px; margin-bottom: 18px; }
+.rcard-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; line-height: 1.6; color: var(--cream); margin-bottom: 22px; }
+.rcard-author { display: flex; align-items: center; gap: 12px; }
+.rcard-av { width: 38px; height: 38px; border-radius: 50%; background: rgba(201,122,26,0.18); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--amber-glow); }
+.rcard-name { font-size: 13px; font-weight: 500; color: var(--cream); }
+.rcard-city { font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-top: 2px; }
+
+/* CTA */
+.cta { background: linear-gradient(135deg, #2a1a06, #0d0800); text-align: center; padding: 100px 60px; }
+.cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 5vw, 68px); font-weight: 300; color: var(--cream); margin-bottom: 18px; }
+.cta-title em { font-style: italic; color: var(--amber-glow); }
+.cta-sub { font-size: 15px; color: var(--muted); max-width: 480px; margin: 0 auto 44px; line-height: 1.7; }
+
+/* FOOTER */
+footer { background: #070400; padding: 60px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; border-top: 1px solid rgba(201,122,26,0.08); }
+.foot-desc { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 230px; margin-top: 14px; }
+.foot-col h4 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); margin-bottom: 18px; }
+.foot-col a { display: block; color: var(--muted); text-decoration: none; font-size: 13px; margin-bottom: 9px; transition: color 0.2s; }
+.foot-col a:hover { color: var(--cream); }
+.foot-bottom { background: #070400; padding: 18px 60px; border-top: 1px solid rgba(201,122,26,0.05); display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* CART */
+.cart-overlay { position: fixed; inset: 0; background: rgba(7,4,0,0.8); z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 400px; background: #150c01; z-index: 400; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); display: flex; flex-direction: column; border-left: 1px solid rgba(201,122,26,0.15); }
+.cart-panel.open { transform: translateX(0); }
+.cart-head { padding: 26px 28px; border-bottom: 1px solid rgba(201,122,26,0.1); display: flex; justify-content: space-between; align-items: center; }
+.cart-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--cream); }
+.cart-x { background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; transition: color 0.2s; line-height: 1; }
+.cart-x:hover { color: var(--cream); }
+.cart-items { flex: 1; overflow-y: auto; padding: 16px 28px; }
+.cart-empty { text-align: center; padding: 60px 0; color: var(--muted); }
+.cart-empty .big { font-size: 44px; margin-bottom: 12px; }
+.c-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(58,36,8,0.7); }
+.c-icon { width: 50px; height: 50px; background: var(--tunnel); display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; border-radius: 4px; }
+.c-info { flex: 1; }
+.c-name { font-size: 14px; color: var(--sand); margin-bottom: 3px; }
+.c-price { font-size: 13px; color: var(--amber); }
+.c-qty { display: flex; align-items: center; gap: 10px; color: var(--cream); font-size: 15px; }
+.qb { background: var(--tunnel); border: none; color: var(--sand); width: 26px; height: 26px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; border-radius: 4px; transition: all 0.2s; }
+.qb:hover { background: var(--amber); color: var(--soil); }
+.cart-foot { padding: 20px 28px; border-top: 1px solid rgba(201,122,26,0.1); display: none; }
+.cart-total-row { display: flex; justify-content: space-between; font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--cream); margin-bottom: 16px; }
+.cart-total-row span { color: var(--amber-glow); }
+.checkout-btn { width: 100%; background: var(--amber); color: var(--soil); border: none; padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+.checkout-btn:hover { background: var(--amber-glow); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.v { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+
+@media (max-width: 900px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  section { padding: 60px 20px; }
+  .hero-content { padding: 120px 20px 60px; }
+  .hero-stats { right: 20px; bottom: 30px; gap: 20px; }
+  .stat-num { font-size: 28px; }
+  .tunnels { display: none; }
+  .why-grid { grid-template-columns: 1fr; gap: 30px; }
+  .why-visual { display: none; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr 1fr; padding: 40px 20px; }
+  .foot-bottom { padding: 14px 20px; flex-direction: column; gap: 6px; }
+  .cart-panel { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#"><span>Мурашино</span>Ферм</a>
+  <ul class="nav-links">
+    <li><a href="#products">Товари</a></li>
+    <li><a href="#why">Про нас</a></li>
+    <li><a href="#species">Види</a></li>
+    <li><a href="#reviews">Відгуки</a></li>
+  </ul>
+  <button class="cart-btn" onclick="cartToggle()">
+    🛒 Кошик <span class="cart-badge" id="cartBadge">0</span>
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="tunnels">
+    <svg viewBox="0 0 700 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="700" height="900" fill="#100800"/>
+      <path d="M100 200Q200 180 280 220Q380 260 450 200Q520 150 620 180" stroke="#2a1a06" stroke-width="28" fill="none" stroke-linecap="round"/>
+      <path d="M50 350Q150 320 250 360Q350 400 420 340Q500 280 650 310" stroke="#2a1a06" stroke-width="26" fill="none" stroke-linecap="round"/>
+      <path d="M100 500Q200 470 320 510Q420 550 500 490Q580 440 670 460" stroke="#2a1a06" stroke-width="24" fill="none" stroke-linecap="round"/>
+      <path d="M60 640Q180 610 280 650Q380 690 460 630Q540 570 660 600" stroke="#2a1a06" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M280 220Q300 300 320 360" stroke="#2a1a06" stroke-width="20" fill="none" stroke-linecap="round"/>
+      <path d="M450 200Q440 270 420 340" stroke="#2a1a06" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <path d="M250 360Q265 430 280 510" stroke="#2a1a06" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <path d="M420 340Q460 415 460 510" stroke="#2a1a06" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M320 510Q310 575 280 650" stroke="#2a1a06" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <path d="M500 490Q480 565 460 630" stroke="#2a1a06" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M100 200Q200 180 280 220Q380 260 450 200Q520 150 620 180" stroke="rgba(201,122,26,0.14)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M50 350Q150 320 250 360Q350 400 420 340Q500 280 650 310" stroke="rgba(201,122,26,0.11)" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M100 500Q200 470 320 510Q420 550 500 490Q580 440 670 460" stroke="rgba(201,122,26,0.09)" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <circle cx="280" cy="220" r="20" fill="#2a1a06" stroke="rgba(201,122,26,0.3)" stroke-width="1.5"/>
+      <circle cx="420" cy="340" r="26" fill="#2a1a06" stroke="rgba(201,122,26,0.35)" stroke-width="1.5"/>
+      <circle cx="320" cy="510" r="22" fill="#2a1a06" stroke="rgba(201,122,26,0.25)" stroke-width="1.5"/>
+      <circle cx="460" cy="630" r="30" fill="#2a1a06" stroke="rgba(201,122,26,0.4)" stroke-width="1.5"/>
+      <ellipse cx="452" cy="626" rx="5" ry="7" fill="rgba(245,184,74,0.4)"/>
+      <ellipse cx="465" cy="633" rx="4" ry="6" fill="rgba(245,184,74,0.35)"/>
+      <ellipse cx="458" cy="638" rx="4" ry="6" fill="rgba(245,184,74,0.3)"/>
+      <text x="300" y="218" font-family="serif" font-size="10" fill="rgba(201,122,26,0.6)" font-style="italic">Комора</text>
+      <text x="440" y="338" font-family="serif" font-size="10" fill="rgba(201,122,26,0.7)" font-style="italic">Розплід</text>
+      <text x="490" y="628" font-family="serif" font-size="11" fill="rgba(245,184,74,0.8)" font-style="italic">Маточник</text>
+      <defs><linearGradient id="fL" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0d0800"/><stop offset="45%" stop-color="#0d0800" stop-opacity="0"/></linearGradient></defs>
+      <rect width="700" height="900" fill="url(#fL)"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-label reveal">Мурашині ферми України</div>
+    <h1 class="hero-title reveal d1">Живий<br><em>всесвіт</em><br>під склом</h1>
+    <p class="hero-desc reveal d2">Спостерігайте за будівництвом тунелів, доглядом за потомством і соціальним життям колонії — прямо у вас вдома.</p>
+    <div class="hero-btns reveal d3">
+      <a href="#products" class="btn-primary">Обрати ферму</a>
+      <a href="#why" class="btn-ghost">Дізнатись більше</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">2к+</div><div class="stat-label">Покупців</div></div>
+    <div><div class="stat-num">18</div><div class="stat-label">Видів</div></div>
+    <div><div class="stat-num">5★</div><div class="stat-label">Рейтинг</div></div>
+  </div>
+</section>
+
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Безкоштовна доставка від 1500 грн</span><span class="marquee-item">✦</span>
+    <span class="marquee-item">Живі мурашки у комплекті</span><span class="marquee-item">✦</span>
+    <span class="marquee-item">Гарантія якості 12 місяців</span><span class="marquee-item">✦</span>
+    <span class="marquee-item">Консультація мірмеколога</span><span class="marquee-item">✦</span>
+    <span class="marquee-item">Безкоштовна доставка від 1500 грн</span><span class="marquee-item">✦</span>
+    <span class="marquee-item">Живі мурашки у комплекті</span><span class="marquee-item">✦</span>
+    <span class="marquee-item">Гарантія якості 12 місяців</span><span class="marquee-item">✦</span>
+    <span class="marquee-item">Консультація мірмеколога</span><span class="marquee-item">✦</span>
+  </div>
+</div>
+
+<section class="products" id="products">
+  <div class="sec-eye reveal">Каталог</div>
+  <h2 class="sec-title reveal d1">Наші <em>ферми</em></h2>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<section class="why" id="why">
+  <div class="why-grid">
+    <div>
+      <div class="sec-eye reveal">Чому ми</div>
+      <h2 class="sec-title reveal d1">Якість, яка <em>говорить</em> сама</h2>
+      <div class="features">
+        <div class="feat reveal d1"><div class="feat-icon">🔬</div><div><h3>Розроблено мірмекологами</h3><p>Кожна ферма спроектована разом з ентомологами для максимального комфорту колонії та зручності спостереження.</p></div></div>
+        <div class="feat reveal d2"><div class="feat-icon">📦</div><div><h3>Живі мурашки у комплекті</h3><p>Отримайте ферму одразу з маткою та робочими особинами. Безпечне пакування та доставка по всій Україні.</p></div></div>
+        <div class="feat reveal d3"><div class="feat-icon">🛡️</div><div><h3>Гарантія 12 місяців</h3><p>Якщо матка загине в перші 30 днів — замінимо безкоштовно. На всі вироби діє гарантія виробника.</p></div></div>
+        <div class="feat reveal"><div class="feat-icon">📞</div><div><h3>Підтримка 7 днів на тиждень</h3><p>Наші спеціалісти завжди готові відповісти на питання по догляду, годуванню та розвитку колонії.</p></div></div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <svg viewBox="0 0 420 500" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <rect width="420" height="500" rx="4" fill="#1a0f02"/>
+        <circle cx="210" cy="240" r="78" fill="#2a1a06" stroke="rgba(201,122,26,0.15)" stroke-width="1"/>
+        <ellipse cx="210" cy="255" rx="34" ry="47" fill="#0d0800" stroke="rgba(201,122,26,0.5)" stroke-width="2"/>
+        <ellipse cx="210" cy="210" rx="27" ry="31" fill="#0d0800" stroke="rgba(201,122,26,0.5)" stroke-width="2"/>
+        <ellipse cx="210" cy="170" rx="23" ry="25" fill="#0d0800" stroke="rgba(201,122,26,0.6)" stroke-width="2"/>
+        <ellipse cx="200" cy="163" rx="7" ry="8" fill="#1a0f02" stroke="rgba(201,122,26,0.8)" stroke-width="1.5"/>
+        <ellipse cx="220" cy="163" rx="7" ry="8" fill="#1a0f02" stroke="rgba(201,122,26,0.8)" stroke-width="1.5"/>
+        <circle cx="201" cy="162" r="3" fill="rgba(245,184,74,0.5)"/>
+        <circle cx="221" cy="162" r="3" fill="rgba(245,184,74,0.5)"/>
+        <path d="M200 148Q185 125 165 110" stroke="rgba(201,122,26,0.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M220 148Q235 125 255 110" stroke="rgba(201,122,26,0.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="165" cy="110" r="4" fill="rgba(201,122,26,0.8)"/>
+        <circle cx="255" cy="110" r="4" fill="rgba(201,122,26,0.8)"/>
+        <path d="M188 195Q155 185 130 175" stroke="rgba(201,122,26,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M185 210Q148 208 120 205" stroke="rgba(201,122,26,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M188 225Q155 230 130 238" stroke="rgba(201,122,26,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M232 195Q265 185 290 175" stroke="rgba(201,122,26,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M235 210Q272 208 300 205" stroke="rgba(201,122,26,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M232 225Q265 230 290 238" stroke="rgba(201,122,26,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <text x="210" y="428" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="rgba(201,122,26,0.7)" font-style="italic">Lasius niger</text>
+        <text x="210" y="446" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(154,128,96,0.6)" letter-spacing="2">ЧОРНА САДОВА МУРАШКА</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="species" id="species">
+  <div class="sec-eye reveal">Для кого</div>
+  <h2 class="sec-title reveal d1">Популярні <em>види</em></h2>
+  <div class="species-row">
+    <div class="scard"><div class="scard-icon">🖤</div><div class="scard-name">Лазіус</div><div class="scard-latin">Lasius niger</div><p class="scard-desc">Найкраще для початківців. Активна, витривала колонія. Швидкий розвиток.</p></div>
+    <div class="scard"><div class="scard-icon">🔴</div><div class="scard-name">Мессор</div><div class="scard-latin">Messor structor</div><p class="scard-desc">Зерноїдний вид. Будує великі колонії. Підходить для пісочних ферм.</p></div>
+    <div class="scard"><div class="scard-icon">🟤</div><div class="scard-name">Кампонотус</div><div class="scard-latin">Camponotus vagus</div><p class="scard-desc">Великий і вражаючий. Деревоточець. Для досвідчених любителів.</p></div>
+    <div class="scard"><div class="scard-icon">🟡</div><div class="scard-name">Форміка</div><div class="scard-latin">Formica rufa</div><p class="scard-desc">Руда лісова мурашка. Будує великі насипи. Захищений вид.</p></div>
+    <div class="scard"><div class="scard-icon">⚪</div><div class="scard-name">Понера</div><div class="scard-latin">Ponera coarctata</div><p class="scard-desc">Рідкісний вид. Примітивна соціальна структура. Для колекціонерів.</p></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="sec-eye reveal">Відгуки</div>
+  <h2 class="sec-title reveal d1">Що кажуть <em>покупці</em></h2>
+  <div class="reviews-grid">
+    <div class="rcard reveal"><div class="rcard-stars">★★★★★</div><p class="rcard-text">Купив «Стартер» для сина. Він у захваті! Мурашки приїхали живими й активними. Упаковка на вищому рівні.</p><div class="rcard-author"><div class="rcard-av">О</div><div><div class="rcard-name">Олексій Коваль</div><div class="rcard-city">Київ</div></div></div></div>
+    <div class="rcard reveal d1"><div class="rcard-stars">★★★★★</div><p class="rcard-text">«Архітектор» — просто шедевр. За тиждень мурашки вже будували нові тунелі. Якість матеріалів відмінна.</p><div class="rcard-author"><div class="rcard-av">М</div><div><div class="rcard-name">Марина Лисенко</div><div class="rcard-city">Львів</div></div></div></div>
+    <div class="rcard reveal d2"><div class="rcard-stars">★★★★★</div><p class="rcard-text">Підтримка відповіла за 10 хвилин і допомогла налаштувати вологість. Таке відношення рідко зустрінеш.</p><div class="rcard-author"><div class="rcard-av">В</div><div><div class="rcard-name">Василь Мороз</div><div class="rcard-city">Харків</div></div></div></div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2 class="cta-title reveal">Почни свою <em>колонію</em> сьогодні</h2>
+  <p class="cta-sub reveal d1">Доставка по всій Україні. Живі мурашки у комплекті. Підтримка 7/7.</p>
+  <a href="#products" class="btn-primary reveal d2">Переглянути каталог</a>
+</div>
+
+<footer>
+  <div><a class="logo" href="#"><span>Мурашино</span>Ферм</a><p class="foot-desc">Мурашині ферми преміум якості для домашнього утримання. З любов'ю до природи.</p></div>
+  <div class="foot-col"><h4>Каталог</h4><a href="#">Акрилові ферми</a><a href="#">Гіпсові ферми</a><a href="#">Пісочні ферми</a><a href="#">Аксесуари</a><a href="#">Живі мурашки</a></div>
+  <div class="foot-col"><h4>Інформація</h4><a href="#">Про нас</a><a href="#">Доставка</a><a href="#">Гарантія</a><a href="#">Блог</a></div>
+  <div class="foot-col"><h4>Контакти</h4><a href="#">📱 +38 (050) 123-45-67</a><a href="#">✉️ hello@murashynoferm.ua</a><a href="#">Instagram</a><a href="#">Telegram</a></div>
+</footer>
+<div class="foot-bottom"><span>© 2024 МурашиноФерм. Всі права захищені.</span><span>Зроблено в Україні 🇺🇦</span></div>
+
+<!-- CART PANEL -->
+<div class="cart-overlay" id="cartOverlay" onclick="cartToggle()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h2>Кошик</h2>
+    <button class="cart-x" onclick="cartToggle()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-total-row">Разом: <span id="cartTotal">0 грн</span></div>
+    <button class="checkout-btn" onclick="doCheckout()">Оформити замовлення</button>
+  </div>
+</div>
+
+<script>
+var PRODUCTS = [
+  { id: 1, icon: '🏗️', badge: 'Хіт продажів', sub: 'Акрилова',  name: 'Стартер',    desc: 'Ідеальна перша ферма. Прозорий акрил, чудовий огляд тунелів. Підходить для початківців.', tags: ['15×10 см', 'Акрил', 'До 500 ос.'],           price: 890  },
+  { id: 2, icon: '🏛️', badge: 'Популярне',    sub: 'Гіпсова',   name: 'Архітектор', desc: 'Гіпсовий блок з готовими камерами. Підтримує вологість, природний мікроклімат.',     tags: ['20×15 см', 'Гіпс', 'До 1500 ос.'],           price: 1490 },
+  { id: 3, icon: '🏙️', badge: null,            sub: 'Панорамна', name: 'Мегаполіс',  desc: 'Велика панорамна ферма з ареною. Для спостереження за цілою колонією.',              tags: ['40×25 см', 'Акрил + Гіпс', 'До 5000 ос.'],   price: 2890 },
+  { id: 4, icon: '🏜️', badge: 'Преміум',      sub: 'Пісочна',   name: 'Пустеля',    desc: 'Спеціальний субстрат для ксерофільних видів. Вулканічний пісок, теплова зона.',      tags: ['25×20 см', 'Пісок', 'Мессор / Кампонотус'], price: 1990 }
+];
+
+var cart = {};
+var _open = false;
+
+function renderProducts() {
+  var html = '';
+  for (var i = 0; i < PRODUCTS.length; i++) {
+    var p = PRODUCTS[i];
+    var inCart = !!cart[p.id];
+    html += '<div class="pcard">';
+    html += '<div class="pcard-img">';
+    if (p.badge) html += '<div class="pcard-badge">' + p.badge + '</div>';
+    html += '<span class="pcard-emoji">' + p.icon + '</span>';
+    html += '</div>';
+    html += '<div class="pcard-body">';
+    html += '<div class="pcard-sub">' + p.sub + '</div>';
+    html += '<div class="pcard-name">' + p.name + '</div>';
+    html += '<div class="pcard-desc">' + p.desc + '</div>';
+    html += '<div class="pcard-tags">';
+    for (var j = 0; j < p.tags.length; j++) html += '<span class="pcard-tag">' + p.tags[j] + '</span>';
+    html += '</div>';
+    html += '<div class="pcard-foot">';
+    html += '<div class="pcard-price">' + p.price.toLocaleString('uk-UA') + ' <em>грн</em></div>';
+    html += '<button class="add-btn' + (inCart ? ' added' : '') + '" onclick="addToCart(' + p.id + ')">';
+    html += inCart ? '✓ В кошику' : '+ До кошика';
+    html += '</button>';
+    html += '</div></div></div>';
+  }
+  document.getElementById('productsGrid').innerHTML = html;
+}
+
+function addToCart(id) {
+  if (cart[id]) {
+    cart[id].qty++;
+  } else {
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      if (PRODUCTS[i].id === id) {
+        cart[id] = { id: PRODUCTS[i].id, name: PRODUCTS[i].name, price: PRODUCTS[i].price, icon: PRODUCTS[i].icon, qty: 1 };
+        break;
+      }
+    }
+  }
+  renderProducts();
+  renderCart();
+  setCartOpen(true);
+}
+
+function changeQty(id, delta) {
+  id = parseInt(id);
+  if (!cart[id]) return;
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) delete cart[id];
+  renderProducts();
+  renderCart();
+}
+
+function renderCart() {
+  var keys = Object.keys(cart);
+  var count = 0, total = 0;
+  for (var i = 0; i < keys.length; i++) { count += cart[keys[i]].qty; total += cart[keys[i]].price * cart[keys[i]].qty; }
+
+  document.getElementById('cartBadge').textContent = count;
+
+  var itemsEl = document.getElementById('cartItems');
+  var footEl = document.getElementById('cartFoot');
+
+  if (keys.length === 0) {
+    itemsEl.innerHTML = '<div class="cart-empty"><div class="big">🐜</div>Кошик порожній</div>';
+    footEl.style.display = 'none';
+  } else {
+    footEl.style.display = 'block';
+    document.getElementById('cartTotal').textContent = total.toLocaleString('uk-UA') + ' грн';
+    var html = '';
+    for (var k = 0; k < keys.length; k++) {
+      var item = cart[keys[k]];
+      html += '<div class="c-item">';
+      html += '<div class="c-icon">' + item.icon + '</div>';
+      html += '<div class="c-info"><div class="c-name">' + item.name + '</div>';
+      html += '<div class="c-price">' + (item.price * item.qty).toLocaleString('uk-UA') + ' грн</div></div>';
+      html += '<div class="c-qty">';
+      html += '<button class="qb" onclick="changeQty(' + item.id + ', -1)">−</button>';
+      html += '<span>' + item.qty + '</span>';
+      html += '<button class="qb" onclick="changeQty(' + item.id + ', 1)">+</button>';
+      html += '</div></div>';
+    }
+    itemsEl.innerHTML = html;
+  }
+}
+
+function setCartOpen(state) {
+  _open = state;
+  document.getElementById('cartOverlay').classList.toggle('open', state);
+  document.getElementById('cartPanel').classList.toggle('open', state);
+  document.body.style.overflow = state ? 'hidden' : '';
+}
+
+function cartToggle() { setCartOpen(!_open); }
+
+function doCheckout() {
+  alert('Дякуємо за замовлення! 🐜\nМенеджер зв\'яжеться з вами найближчим часом.');
+  cart = {};
+  renderProducts();
+  renderCart();
+  setCartOpen(false);
+}
+
+// Scroll reveal
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('v'); obs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+
+// Init
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
